@@ -1,8 +1,9 @@
 # x-autopilot — AI向けの前提（自動で読み込まれる）
 
-## いまの状態（2026-11-13）
-- **凍結中**。Grok も X 投稿も呼ばない（`config.yaml` の `publish.frozen: true` と、workflow の `X_AUTOPILOT_FROZEN=1`）
-- cron は止めてあり、`post.yml`・`learn.yml` は手動実行だけ
+## いまの状態（2026-11-29）
+- **コード上の凍結は解除済み**（本人指示 2026-11-29）。`config.yaml` の `publish.frozen: false`、`post.yml` の `X_AUTOPILOT_FROZEN=0`
+- ただし `publish.enabled: false`（ドライラン）で投稿はしない。cron も止めたままで、`post.yml` は手動実行だけ。`learn.yml` は凍結のまま
+- 手動のドライランは preflight を通らずに Grok／Claude を呼ぶ（出費ガードの上限内）。投稿の再開には、X API の支払い・`publish.enabled=true`・cron の再開それぞれに本人の承認が要る
 - 本番のX投稿は別ライン `note-x-daily-post`。このリポジトリで投稿を再開しない
 - 凍結の理由：2026-08-24 に xAI から $10 の課金（日曜22:00 JST の evening2 と一致）
 - 台帳の事実：最後の投稿成功は 2026-06-25。そのあと 08-24 までの約2か月、**投稿0件のまま272回 API を呼んでいた**（error 301件／posted 64件）

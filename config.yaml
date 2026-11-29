@@ -101,7 +101,7 @@ budget:
 
 # --- 投稿層 ---
 publish:
-  frozen: true                       # true = Grokも投稿もしない（2026-08-24 xAI $10停止）
+  frozen: false                      # 2026-11-29 本人指示でコード上の凍結を解除。true = Grokも投稿もしない
   enabled: false                     # false = ドライラン（生成のみ・投稿しない）
   mode: "direct"                     # direct=即投稿 / buffer=Slack予告30分後 / draft=下書き配信のみ
   buffer_minutes: 30                 # mode=buffer のときの予告猶予
