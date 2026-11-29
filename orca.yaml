@@ -8,7 +8,10 @@
 # 凍結の解除・cron の再開・publish.enabled=true は本人の承認が要る（CLAUDE.md）。
 
 scripts:
+  # 1行目の #! で Bash 実行を宣言する。Windows では Orca のターミナル設定が Git Bash のときだけ実行され、
+  # それ以外（PowerShell / CMD）は Orca が実行前に拒否する（＝AIは起動しない側に倒れる）。
   setup: |
+    #!/usr/bin/env bash
     echo "== x-autopilot: Orca 作業スペースの準備 =="
 
     # 1) 課金ガード: 凍結が config.yaml で true であること
@@ -28,12 +31,25 @@ scripts:
     fi
 
     # 3) 依存を作業スペースごとの仮想環境に入れる
-    python3 -m venv .venv
-    .venv/bin/pip install -q --upgrade pip
-    .venv/bin/pip install -q -r requirements.txt
+    #    Windows は py / python、Mac・Linux は python3。3.10 以上で、ストアの仮アプリではない本物を選ぶ
+    PY=""
+    for c in "py -3" python3 python; do
+      if $c -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' >/dev/null 2>&1; then
+        PY="$c"; break
+      fi
+    done
+    if [ -z "$PY" ]; then
+      echo "停止: Python 3.10 以上が見つかりません（Windows は python.org から入れる）。" >&2
+      exit 1
+    fi
+    $PY -m venv .venv
+    #    仮想環境の場所は Windows が .venv/Scripts、Mac・Linux が .venv/bin
+    if [ -d .venv/Scripts ]; then VBIN=.venv/Scripts; else VBIN=.venv/bin; fi
+    "$VBIN/python" -m pip install -q --upgrade pip
+    "$VBIN/python" -m pip install -q -r requirements.txt
 
     # 4) 検証（ネットワーク不要）
-    .venv/bin/python tests/smoke.py
+    PYTHONUTF8=1 "$VBIN/python" tests/smoke.py
     echo "== 準備OK（凍結中・APIキーなし）=="
 
 # 準備（テスト含む）が通ってから AI を起動する

@@ -28,7 +28,8 @@
 ## Orca で動かすとき（`orca.yaml`、手順は `docs/orca.md`）
 - 作業スペースには `.env` を持ち込まない。`.worktreeinclude` に `.env` を足さない
 - 準備処理の凍結チェック（frozen=true／FROZEN≠0／.env なし）を外したり緩めたりしない
-- Python は作業スペースの `.venv/bin/python` を使う
+- Python は作業スペースの `.venv` のものを使う（Mac・Linux は `.venv/bin/python`、Windows は `.venv/Scripts/python`）
+- Windows は Orca のターミナルを Git Bash にする前提（`orca.yaml` の準備処理は Bash）
 
 ## 構成
 `run.py`（司令塔）→ `collect.py`（Grok）→ `analyze.py`（Claude）→ `gates.py`（安全ゲート）→ `publish.py`（X API）→ `ledger.py`（台帳）。週次の学習は `learn.py`。挙動は `config.yaml` で変える。
