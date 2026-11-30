@@ -2,6 +2,7 @@ name: X Autopilot Post
 
 # 2026-08-24: 定期実行を停止。xAI $10課金（日曜22:00 JST evening2と一致）。
 # 投稿本番は note-x-daily-post。解凍は publish.frozen=false と X_AUTOPILOT_FROZEN=0 が必要。
+# 2026-11-29: 本人指示でコード上の凍結を解除。cron は止めたまま（手動実行のみ）。publish.enabled=false なのでドライラン。
 on:
   workflow_dispatch:
     inputs:
@@ -49,7 +50,7 @@ jobs:
 
       - name: Run slot
         env:
-          X_AUTOPILOT_FROZEN: "1"
+          X_AUTOPILOT_FROZEN: "0"
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           X_API_KEY: ${{ secrets.X_API_KEY }}
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
